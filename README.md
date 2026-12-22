@@ -1,16 +1,62 @@
-# speed_funner
+# Speed Funner
 
-A new Flutter project.
+A speed run timer built with Flutter. Count up from zero, or count down to a finish
+line with checkpoints along the way to show whether you're on pace.
 
-## Getting Started
+Speed Funner is in early development. The core timer works on a single screen, and
+some features are not finished yet.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Count up** from zero.
+- **Count down** from a time you set in hours, minutes and seconds (5 minutes by
+  default).
+- **Count down through even checkpoints.** Choose up to 20 checkpoints and the app
+  splits the countdown into equal parts. Each checkpoint gets its own timer, all
+  running together, and the main timer is the final checkpoint.
+- **Start, stop and reset.** Reset also clears the checkpoints.
+- **Color warnings.** Countdown timers change color in the last 60 seconds, change
+  again in the last 30, and are labeled "EXPIRED" at zero.
+- **Light and dark themes.** Your choice is saved between launches; dark is the
+  default.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Not finished yet
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Ragged checkpoints** (unevenly spaced) can be selected, but currently work the
+  same as even checkpoints.
+- Timer settings and checkpoints are not saved when the app closes.
+- The widget test is still the Flutter counter template and does not test this app.
+
+## Platforms
+
+The project is set up for iOS, Android and macOS.
+
+## Getting started
+
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.38.8 or newer, plus
+Xcode and CocoaPods for iOS and macOS, or the Android SDK for Android.
+
+```sh
+git clone https://github.com/airlemental/speed-funner.git
+cd speed-funner
+flutter pub get
+flutter run
+```
+
+Launch configurations for VS Code are in `.vscode/launch.json`.
+
+## Project structure
+
+```
+lib/
+  main.dart     App entry point and saved theme
+  screens/      Timer screen, its state (TimerCubit) and timer style
+  theme/        Light and dark themes, timer colors
+  widgets/      Main timer, checkpoint timer and confirmation dialog
+```
+
+State is managed with [flutter_bloc](https://pub.dev/packages/flutter_bloc).
+
+## License
+
+[GNU General Public License v3.0](LICENSE)
