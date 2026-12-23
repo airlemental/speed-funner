@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speed_funner/screens/timer_cubit.dart';
@@ -12,6 +13,12 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
   final themeModeString = prefs.getString('themeMode') ?? 'dark';
   final initialThemeMode = themeModeString == 'dark' ? ThemeMode.dark : ThemeMode.light;
+
+  // Debug builds only: release builds must not log.
+  if (kDebugMode) {
+    final time = DateTime.now().toIso8601String().substring(11, 19);
+    debugPrint('Speed Funner started at $time with the $themeModeString theme');
+  }
 
   runApp(MyApp(initialThemeMode: initialThemeMode));
 }

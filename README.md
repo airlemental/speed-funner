@@ -33,7 +33,7 @@ The project is set up for iOS, Android and macOS.
 
 ## Getting started
 
-You need [Flutter](https://docs.flutter.dev/get-started/install) 3.38.8 or newer, plus
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.44.0 or newer, plus
 Xcode for iOS and macOS, or the Android SDK for Android. iOS and macOS use Swift
 Package Manager, so CocoaPods is not needed.
 
