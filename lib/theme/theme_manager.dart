@@ -54,7 +54,10 @@ class AppTheme {
       brightness: Brightness.light,
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: ColorScheme.fromSeed(seedColor: Colors.green, brightness: Brightness.light).inversePrimary,
+      backgroundColor: ColorScheme.fromSeed(
+        seedColor: Colors.green,
+        brightness: Brightness.light,
+      ).inversePrimary,
     ),
     extensions: const <ThemeExtension<dynamic>>[
       _lightTimerNormal,
@@ -62,11 +65,20 @@ class AppTheme {
       _lightTimerWarning,
       TimerTheme(
         normal: TimerStyle(
-            borderColor: Colors.grey, numberColor: Colors.black, labelColor: Colors.black54),
+          borderColor: Colors.grey,
+          numberColor: Colors.black,
+          labelColor: Colors.black54,
+        ),
         caution: TimerStyle(
-            borderColor: Colors.orange, numberColor: Colors.black, labelColor: Colors.black),
+          borderColor: Colors.orange,
+          numberColor: Colors.black,
+          labelColor: Colors.black,
+        ),
         warning: TimerStyle(
-            borderColor: Colors.red, numberColor: Colors.black, labelColor: Colors.black),
+          borderColor: Colors.red,
+          numberColor: Colors.black,
+          labelColor: Colors.black,
+        ),
       ),
     ],
   );
@@ -78,7 +90,10 @@ class AppTheme {
       brightness: Brightness.dark,
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: ColorScheme.fromSeed(seedColor: Colors.green, brightness: Brightness.dark).inversePrimary,
+      backgroundColor: ColorScheme.fromSeed(
+        seedColor: Colors.green,
+        brightness: Brightness.dark,
+      ).inversePrimary,
     ),
     extensions: const <ThemeExtension<dynamic>>[
       _darkTimerNormal,
@@ -86,13 +101,20 @@ class AppTheme {
       _darkTimerWarning,
       TimerTheme(
         normal: TimerStyle(
-            borderColor: Colors.grey, numberColor: Colors.white, labelColor: Colors.white70),
+          borderColor: Colors.grey,
+          numberColor: Colors.white,
+          labelColor: Colors.white70,
+        ),
         caution: TimerStyle(
-            borderColor: Colors.yellow, numberColor: Colors.yellow, labelColor: Colors.white),
+          borderColor: Colors.yellow,
+          numberColor: Colors.yellow,
+          labelColor: Colors.white,
+        ),
         warning: TimerStyle(
-            borderColor: Colors.redAccent,
-            numberColor: Colors.redAccent,
-            labelColor: Colors.white),
+          borderColor: Colors.redAccent,
+          numberColor: Colors.redAccent,
+          labelColor: Colors.white,
+        ),
       ),
     ],
   );

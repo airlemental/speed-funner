@@ -42,10 +42,7 @@ class TimerTheme extends ThemeExtension<TimerTheme> {
   }
 
   @override
-  ThemeExtension<TimerTheme> lerp(
-      ThemeExtension<TimerTheme>? other,
-      double t,
-      ) {
+  ThemeExtension<TimerTheme> lerp(ThemeExtension<TimerTheme>? other, double t) {
     if (other is! TimerTheme) {
       return this;
     }

@@ -19,7 +19,9 @@ class CheckpointConfirmationDialog extends StatelessWidget {
       // This case should ideally not happen if triggered from UI, but it's good practice.
       return AlertDialog(
         title: const Text('No Checkpoints to Create'),
-        content: const Text('You need to select more than one checkpoint to create additional timers.'),
+        content: const Text(
+          'You need to select more than one checkpoint to create additional timers.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),

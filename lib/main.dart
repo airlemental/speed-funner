@@ -12,7 +12,9 @@ void main() async {
 
   final prefs = await SharedPreferences.getInstance();
   final themeModeString = prefs.getString('themeMode') ?? 'dark';
-  final initialThemeMode = themeModeString == 'dark' ? ThemeMode.dark : ThemeMode.light;
+  final initialThemeMode = themeModeString == 'dark'
+      ? ThemeMode.dark
+      : ThemeMode.light;
 
   // Debug builds only: release builds must not log.
   if (kDebugMode) {
@@ -42,7 +44,10 @@ class _MyAppState extends State<MyApp> {
 
   void _setThemeMode(ThemeMode mode) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('themeMode', mode == ThemeMode.dark ? 'dark' : 'light');
+    await prefs.setString(
+      'themeMode',
+      mode == ThemeMode.dark ? 'dark' : 'light',
+    );
 
     setState(() {
       _themeMode = mode;

@@ -3,11 +3,7 @@ import 'package:speed_funner/screens/timer_style.dart';
 import 'package:speed_funner/theme/timer_theme.dart';
 
 class TimerDisplay extends StatelessWidget {
-  const TimerDisplay({
-    super.key,
-    required this.duration,
-    this.overrideLabel,
-  });
+  const TimerDisplay({super.key, required this.duration, this.overrideLabel});
 
   final Duration duration;
   final String? overrideLabel;
@@ -58,9 +54,24 @@ class TimerDisplay extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildTimePart(context, label: 'Hours', value: hours, color: timerStyle.numberColor),
-              _buildTimePart(context, label: 'Minutes', value: minutes, color: timerStyle.numberColor),
-              _buildTimePart(context, label: 'Seconds', value: seconds, color: timerStyle.numberColor),
+              _buildTimePart(
+                context,
+                label: 'Hours',
+                value: hours,
+                color: timerStyle.numberColor,
+              ),
+              _buildTimePart(
+                context,
+                label: 'Minutes',
+                value: minutes,
+                color: timerStyle.numberColor,
+              ),
+              _buildTimePart(
+                context,
+                label: 'Seconds',
+                value: seconds,
+                color: timerStyle.numberColor,
+              ),
             ],
           ),
         ),
@@ -71,29 +82,35 @@ class TimerDisplay extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               color: theme.scaffoldBackgroundColor,
-              child: Text(isExpired ? 'EXPIRED' : (overrideLabel ?? ''),
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: timerStyle.labelColor)),
+              child: Text(
+                isExpired ? 'EXPIRED' : (overrideLabel ?? ''),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: timerStyle.labelColor,
+                ),
+              ),
             ),
           ),
       ],
     );
   }
 
-  Widget _buildTimePart(BuildContext context,
-      {required String label, required String value, Color? color}) {
+  Widget _buildTimePart(
+    BuildContext context, {
+    required String label,
+    required String value,
+    Color? color,
+  }) {
     final theme = Theme.of(context);
     return Column(
       children: [
-        Text(
-          label,
-          style: theme.textTheme.titleMedium?.copyWith(color: color),
-        ),
+        Text(label, style: theme.textTheme.titleMedium?.copyWith(color: color)),
         const SizedBox(height: 4),
         Text(
           value,
-          style: theme.textTheme.headlineLarge
-              ?.copyWith(fontWeight: FontWeight.bold, color: color),
+          style: theme.textTheme.headlineLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
       ],
     );

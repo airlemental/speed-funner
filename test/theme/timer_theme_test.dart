@@ -6,19 +6,18 @@ import 'package:speed_funner/widgets/checkpoint_timer.dart';
 import 'package:speed_funner/widgets/timer_display.dart';
 
 Widget _app(ThemeMode mode) => MaterialApp(
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: mode,
-      home: const Scaffold(
-        body: Column(
-          children: [
-            TimerDisplay(duration: Duration(seconds: 90)),
-            CheckpointTimer(
-                title: 'Checkpoint 1', duration: Duration(seconds: 20)),
-          ],
-        ),
-      ),
-    );
+  theme: AppTheme.lightTheme,
+  darkTheme: AppTheme.darkTheme,
+  themeMode: mode,
+  home: const Scaffold(
+    body: Column(
+      children: [
+        TimerDisplay(duration: Duration(seconds: 90)),
+        CheckpointTimer(title: 'Checkpoint 1', duration: Duration(seconds: 20)),
+      ],
+    ),
+  ),
+);
 
 void main() {
   group('TimerTheme.lerp', () {
@@ -32,9 +31,9 @@ void main() {
       expect(mid.caution, isNotNull);
       expect(mid.warning, isNotNull);
       expect(
-          mid.warning!.numberColor,
-          Color.lerp(
-              light.warning!.numberColor, dark.warning!.numberColor, 0.5));
+        mid.warning!.numberColor,
+        Color.lerp(light.warning!.numberColor, dark.warning!.numberColor, 0.5),
+      );
     });
 
     test('returns itself when the other theme is not a TimerTheme', () {
@@ -46,8 +45,9 @@ void main() {
     (ThemeMode.dark, ThemeMode.light),
     (ThemeMode.light, ThemeMode.dark),
   ]) {
-    testWidgets('timers build through the animated switch from $from to $to',
-        (tester) async {
+    testWidgets('timers build through the animated switch from $from to $to', (
+      tester,
+    ) async {
       await tester.pumpWidget(_app(from));
       await tester.pumpWidget(_app(to));
 

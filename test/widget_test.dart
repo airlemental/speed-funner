@@ -15,9 +15,11 @@ void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     final prefs = await SharedPreferences.getInstance();
     final themeModeString = prefs.getString('themeMode') ?? 'light';
-    final initialThemeMode = themeModeString == 'dark' ? ThemeMode.dark : ThemeMode.light;
+    final initialThemeMode = themeModeString == 'dark'
+        ? ThemeMode.dark
+        : ThemeMode.light;
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp(initialThemeMode: initialThemeMode,));
+    await tester.pumpWidget(MyApp(initialThemeMode: initialThemeMode));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

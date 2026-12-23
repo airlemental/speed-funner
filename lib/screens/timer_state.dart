@@ -4,7 +4,7 @@ enum TimerMode {
   countUp,
   countDown,
   countDownEvenCheckpoints,
-  countDownRaggedCheckpoints
+  countDownRaggedCheckpoints,
 }
 
 class TimerState extends Equatable {
@@ -38,17 +38,18 @@ class TimerState extends Equatable {
       countdownStartTime: countdownStartTime ?? this.countdownStartTime,
       checkpointCount: checkpointCount ?? this.checkpointCount,
       isRunning: isRunning ?? this.isRunning,
-      initialCheckpointDurations: initialCheckpointDurations ?? this.initialCheckpointDurations,
+      initialCheckpointDurations:
+          initialCheckpointDurations ?? this.initialCheckpointDurations,
     );
   }
 
   @override
   List<Object> get props => [
-        timerMode,
-        mainDuration,
-        countdownStartTime,
-        checkpointCount,
-        isRunning,
-        initialCheckpointDurations,
-      ];
+    timerMode,
+    mainDuration,
+    countdownStartTime,
+    checkpointCount,
+    isRunning,
+    initialCheckpointDurations,
+  ];
 }

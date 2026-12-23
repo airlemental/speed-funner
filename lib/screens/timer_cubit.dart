@@ -56,8 +56,9 @@ class TimerCubit extends Cubit<TimerState> {
         ? Duration.zero
         : state.countdownStartTime;
     // Also clear the checkpoints
-    emit(state.copyWith(
-        mainDuration: newDuration, initialCheckpointDurations: []));
+    emit(
+      state.copyWith(mainDuration: newDuration, initialCheckpointDurations: []),
+    );
   }
 
   void createEvenCheckpoints() {

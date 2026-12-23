@@ -46,15 +46,26 @@ class CheckpointTimer extends StatelessWidget {
           margin: const EdgeInsets.only(top: 8),
           padding: const EdgeInsets.fromLTRB(16, 13, 16, 5),
           decoration: BoxDecoration(
-            border: Border.all(color: timerStyle.borderColor ?? theme.colorScheme.outline),
+            border: Border.all(
+              color: timerStyle.borderColor ?? theme.colorScheme.outline,
+            ),
             borderRadius: BorderRadius.circular(8.0),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text(hours, style: checkpointStyle?.copyWith(color: timerStyle.numberColor)),
-              Text(minutes, style: checkpointStyle?.copyWith(color: timerStyle.numberColor)),
-              Text(seconds, style: checkpointStyle?.copyWith(color: timerStyle.numberColor)),
+              Text(
+                hours,
+                style: checkpointStyle?.copyWith(color: timerStyle.numberColor),
+              ),
+              Text(
+                minutes,
+                style: checkpointStyle?.copyWith(color: timerStyle.numberColor),
+              ),
+              Text(
+                seconds,
+                style: checkpointStyle?.copyWith(color: timerStyle.numberColor),
+              ),
             ],
           ),
         ),
