@@ -54,6 +54,9 @@ class TimerTheme extends ThemeExtension<TimerTheme> {
       backgroundColor: Color.lerp(backgroundColor, other.backgroundColor, t),
       numberColor: Color.lerp(numberColor, other.numberColor, t),
       labelColor: Color.lerp(labelColor, other.labelColor, t),
+      normal: TimerStyle.lerp(normal, other.normal, t),
+      caution: TimerStyle.lerp(caution, other.caution, t),
+      warning: TimerStyle.lerp(warning, other.warning, t),
     );
   }
 }
