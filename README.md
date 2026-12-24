@@ -25,7 +25,16 @@ some features are not finished yet.
 - **Ragged checkpoints** (unevenly spaced) can be selected, but currently work the
   same as even checkpoints.
 - Timer settings and checkpoints are not saved when the app closes.
-- The widget test is still the Flutter counter template and does not test this app.
+
+## Tests
+
+```sh
+flutter test --coverage
+```
+
+Unit and widget tests are in `test/`, one file per source file. They cover the
+timer logic, the screens and dialogs, and saving the theme. Every file in `lib/`
+should stay at 80% line coverage or better.
 
 ## Platforms
 

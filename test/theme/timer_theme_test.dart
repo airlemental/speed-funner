@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:speed_funner/screens/timer_style.dart';
 import 'package:speed_funner/theme/theme_manager.dart';
 import 'package:speed_funner/theme/timer_theme.dart';
 import 'package:speed_funner/widgets/checkpoint_timer.dart';
@@ -38,6 +39,57 @@ void main() {
 
     test('returns itself when the other theme is not a TimerTheme', () {
       expect(light.lerp(null, 0.5), same(light));
+    });
+  });
+
+  group('TimerTheme.copyWith', () {
+    const style = TimerStyle(numberColor: Colors.purple);
+    const original = TimerTheme(
+      borderColor: Colors.grey,
+      normal: TimerStyle(numberColor: Colors.black),
+    );
+
+    test('replaces the fields it is given', () {
+      final copy =
+          original.copyWith(
+                borderColor: Colors.blue,
+                backgroundColor: Colors.white,
+                numberColor: Colors.green,
+                labelColor: Colors.amber,
+                normal: style,
+                caution: style,
+                warning: style,
+              )
+              as TimerTheme;
+
+      expect(copy.borderColor, Colors.blue);
+      expect(copy.backgroundColor, Colors.white);
+      expect(copy.numberColor, Colors.green);
+      expect(copy.labelColor, Colors.amber);
+      expect(copy.normal, same(style));
+      expect(copy.caution, same(style));
+      expect(copy.warning, same(style));
+    });
+
+    test('keeps the fields it is not given', () {
+      final copy = original.copyWith() as TimerTheme;
+
+      expect(copy.borderColor, Colors.grey);
+      expect(copy.normal, same(original.normal));
+    });
+  });
+
+  group('TimerStyle.lerp', () {
+    test('returns null only when both styles are null', () {
+      expect(TimerStyle.lerp(null, null, 0.5), isNull);
+      expect(
+        TimerStyle.lerp(
+          null,
+          const TimerStyle(numberColor: Color(0xFFFF0000)),
+          1,
+        )?.numberColor,
+        const Color(0xFFFF0000),
+      );
     });
   });
 
